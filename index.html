@@ -3,13 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deejay Frank • Radio Corigliano Rossano</title>
+  <title>Deejay Frank - Radio Corigliano Rossano</title>
   <style>
-    :root {
-      --bg-deep: #04060d;
-      --border-glow: rgba(0, 242, 255, 0.28);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -21,501 +16,413 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
-      background:
-        radial-gradient(circle at 18% 18%, rgba(255, 30, 138, 0.26), transparent 42%),
-        radial-gradient(circle at 82% 82%, rgba(0, 242, 255, 0.26), transparent 42%),
-        radial-gradient(circle at 50% 10%, rgba(255, 204, 0, 0.14), transparent 38%),
-        linear-gradient(150deg, #030409 0%, #090e22 50%, #03050c 100%);
-      overflow-x: hidden;
-      padding: 16px;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
+      background-color: #070b18;
       background-image:
-        linear-gradient(rgba(0, 242, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 30, 138, 0.04) 1px, transparent 1px);
-      background-size: 30px 30px;
-      pointer-events: none;
-      z-index: 0;
+        radial-gradient(circle at 20% 20%, rgba(255, 42, 157, 0.24), transparent 42%),
+        radial-gradient(circle at 80% 80%, rgba(0, 242, 255, 0.24), transparent 42%),
+        linear-gradient(150deg, #050811 0%, #0d142b 55%, #060913 100%);
+      padding: 16px;
+      overflow-x: hidden;
     }
 
-    .studio-console {
-      position: relative;
-      z-index: 1;
+    .console-box {
       width: 100%;
-      max-width: 760px;
-      background:
-        repeating-linear-gradient(
-          45deg,
-          rgba(255, 255, 255, 0.015) 0px,
-          rgba(255, 255, 255, 0.015) 2px,
-          transparent 2px,
-          transparent 6px
-        ),
-        linear-gradient(180deg, #131930 0%, #080b17 100%);
-      border-radius: 26px;
-      padding: 22px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 30px 75px rgba(0, 0, 0, 0.88),
-        0 0 40px rgba(0, 242, 255, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      max-width: 720px;
+      background-color: #0d1326;
+      border: 2px solid #00f2ff;
+      border-radius: 22px;
+      padding: 20px 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+      text-align: center;
     }
 
-    .top-bar {
+    .top-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .on-air-badge {
+    .live-tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 30, 138, 0.2);
-      border: 1px solid #ff1e8a;
-      box-shadow: 0 0 15px rgba(255, 30, 138, 0.35);
+      gap: 7px;
+      background-color: #ff1e8a;
+      color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
       text-transform: uppercase;
-      color: #ff9ec9;
     }
 
     .live-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #ff1e8a;
-      box-shadow: 0 0 10px #ff1e8a, 0 0 22px #ff1e8a;
-      animation: pulseLive 1s infinite;
+      background-color: #ffffff;
+      animation: blinkDot 1s infinite;
     }
 
-    @keyframes pulseLive {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.25; transform: scale(0.75); }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
 
-    .status-chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      font-family: 'Courier New', monospace;
+    .info-tag {
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 7px;
-      background: rgba(0, 242, 255, 0.08);
-      border: 1px solid rgba(0, 242, 255, 0.35);
-      color: #00f2ff;
       letter-spacing: 1px;
-    }
-
-    .chip.amber {
-      background: rgba(255, 204, 0, 0.08);
-      border-color: rgba(255, 204, 0, 0.35);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background-color: #162242;
       color: #ffcc00;
+      border: 1px solid #ffcc00;
     }
 
-    .stage-3d {
-      perspective: 900px;
-      background: radial-gradient(circle at center, #111b3d 0%, #050711 100%);
-      border: 1px solid var(--border-glow);
-      border-radius: 20px;
-      padding: 24px 14px;
-      text-align: center;
+    .sign-stage {
+      background-color: #060914;
+      border: 1px solid rgba(0, 242, 255, 0.35);
+      border-radius: 16px;
+      padding: 22px 12px;
       margin-bottom: 18px;
-      box-shadow:
-        inset 0 0 35px rgba(0, 242, 255, 0.12),
-        0 10px 28px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
     }
 
-    .radio-kicker {
+    .radio-label {
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #8ad8ff;
+      color: #7dd8ff;
       margin-bottom: 8px;
     }
 
-    .dj-3d-sign {
+    .dj-3d-title {
       display: inline-block;
-      font-size: 3rem;
+      font-size: 2.8rem;
       font-weight: 900;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      line-height: 1.08;
-      transform-style: preserve-3d;
+      line-height: 1.1;
       animation:
-        tilt3d 4.2s ease-in-out infinite alternate,
-        colorCycle3d 5s linear infinite;
+        swing3d 3.8s ease-in-out infinite alternate,
+        rainbow3d 4.5s linear infinite;
     }
 
-    @keyframes tilt3d {
-      0% {
-        transform: rotateX(14deg) rotateY(-16deg) scale(0.98);
-      }
-      50% {
-        transform: rotateX(6deg) rotateY(0deg) scale(1.03);
-      }
-      100% {
-        transform: rotateX(14deg) rotateY(16deg) scale(0.98);
-      }
+    @keyframes swing3d {
+      0% { transform: rotate(-3deg) scale(0.98); }
+      100% { transform: rotate(3deg) scale(1.03); }
     }
 
-    @keyframes colorCycle3d {
+    @keyframes rainbow3d {
       0% {
         color: #00f2ff;
         text-shadow:
-          0 1px 0 #008b99,
-          0 2px 0 #006c77,
-          0 3px 0 #004e57,
-          0 4px 0 #00343a,
-          0 5px 0 #001d21,
-          0 10px 22px rgba(0, 242, 255, 0.65);
+          0 2px 0 #007c8a,
+          0 4px 0 #00515c,
+          0 6px 0 #002c33,
+          0 10px 18px rgba(0, 242, 255, 0.55);
       }
       25% {
         color: #ff2a9d;
         text-shadow:
-          0 1px 0 #b8116b,
-          0 2px 0 #8d0b51,
-          0 3px 0 #660639,
-          0 4px 0 #440325,
-          0 5px 0 #260114,
-          0 10px 22px rgba(255, 42, 157, 0.65);
+          0 2px 0 #9e0e5c,
+          0 4px 0 #6b063d,
+          0 6px 0 #3d0222,
+          0 10px 18px rgba(255, 42, 157, 0.55);
       }
       50% {
         color: #ffd000;
         text-shadow:
-          0 1px 0 #b89500,
-          0 2px 0 #8c7100,
-          0 3px 0 #635000,
-          0 4px 0 #403400,
-          0 5px 0 #241d00,
-          0 10px 22px rgba(255, 208, 0, 0.65);
+          0 2px 0 #9c7e00,
+          0 4px 0 #695500,
+          0 6px 0 #3b3000,
+          0 10px 18px rgba(255, 208, 0, 0.55);
       }
       75% {
         color: #00ff9d;
         text-shadow:
-          0 1px 0 #009e61,
-          0 2px 0 #007849,
-          0 3px 0 #005433,
-          0 4px 0 #003621,
-          0 5px 0 #001c11,
-          0 10px 22px rgba(0, 255, 157, 0.65);
+          0 2px 0 #008c56,
+          0 4px 0 #005e39,
+          0 6px 0 #003620,
+          0 10px 18px rgba(0, 255, 157, 0.55);
       }
       100% {
         color: #00f2ff;
         text-shadow:
-          0 1px 0 #008b99,
-          0 2px 0 #006c77,
-          0 3px 0 #004e57,
-          0 4px 0 #00343a,
-          0 5px 0 #001d21,
-          0 10px 22px rgba(0, 242, 255, 0.65);
+          0 2px 0 #007c8a,
+          0 4px 0 #00515c,
+          0 6px 0 #002c33,
+          0 10px 18px rgba(0, 242, 255, 0.55);
       }
     }
 
-    .station-subtitle {
+    .station-name {
       margin-top: 10px;
       font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: 2.4px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: #eef8ff;
+      color: #ffffff;
     }
 
-    .deck-row {
+    .decks-grid {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
-    .deck-box {
+    .deck-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .platter {
+    .disc {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle,
-          #05070f 0 6px,
-          #00f2ff 7px 20px,
-          #0b0e1a 21px 24px,
-          #1f253c 25px 26px,
-          #0d111e 27px 36px,
-          #232940 37px 38px,
-          #0d111e 39px 48px,
-          #232940 49px 50px,
-          #090b14 51px 100%
-        );
+      background-color: #101526;
       border: 3px solid #00f2ff;
-      box-shadow: 0 0 24px rgba(0, 242, 255, 0.35);
-      animation: spinDisc 3.5s linear infinite;
+      animation: spinWheel 3.4s linear infinite;
     }
 
-    .platter.deck-b {
-      background:
-        radial-gradient(circle,
-          #05070f 0 6px,
-          #ff1e8a 7px 20px,
-          #0b0e1a 21px 24px,
-          #1f253c 25px 26px,
-          #0d111e 27px 36px,
-          #232940 37px 38px,
-          #0d111e 39px 48px,
-          #232940 49px 50px,
-          #090b14 51px 100%
-        );
-      border-color: #ff1e8a;
-      box-shadow: 0 0 24px rgba(255, 30, 138, 0.35);
-      animation-duration: 3.1s;
+    .disc.right-disc {
+      border-color: #ff2a9d;
+      animation-duration: 3s;
     }
 
-    .platter::before {
+    .disc::before {
       content: "";
       position: absolute;
       top: 8px;
       left: 50%;
       transform: translateX(-50%);
       width: 6px;
-      height: 18px;
-      border-radius: 4px;
-      background: #ffffff;
-      box-shadow: 0 0 10px #ffffff;
+      height: 16px;
+      border-radius: 3px;
+      background-color: #ffffff;
     }
 
-    @keyframes spinDisc {
+    .disc::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #ffcc00;
+    }
+
+    @keyframes spinWheel {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    .deck-label {
+    .deck-title {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #9cb8d8;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
+      color: #b7cde6;
     }
 
-    .mixer-panel {
-      background: rgba(6, 9, 20, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 12px 14px;
+    .mixer-box {
+      background-color: #070b17;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
-      flex-direction: column;
+      gap: 14px;
       align-items: center;
-      gap: 10px;
     }
 
-    .fader-group {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .fader-slot {
+    .slider-track {
       position: relative;
       width: 8px;
-      height: 76px;
-      background: #03050b;
+      height: 70px;
+      background-color: #161f38;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .fader-handle {
+    .slider-knob {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      width: 22px;
-      height: 12px;
+      width: 20px;
+      height: 11px;
       border-radius: 3px;
-      background: linear-gradient(180deg, #ffffff, #8ea4bf);
-      box-shadow: 0 0 10px rgba(0, 242, 255, 0.7);
-      animation: faderMoveA 2.8s ease-in-out infinite alternate;
+      background-color: #00f2ff;
+      animation: moveSliderA 2.6s ease-in-out infinite alternate;
     }
 
-    .fader-handle.b {
-      box-shadow: 0 0 10px rgba(255, 30, 138, 0.7);
-      animation: faderMoveB 2.4s ease-in-out infinite alternate;
+    .slider-knob.b {
+      background-color: #ff2a9d;
+      animation: moveSliderB 2.2s ease-in-out infinite alternate;
     }
 
-    @keyframes faderMoveA {
-      0% { top: 8px; }
-      100% { top: 50px; }
+    @keyframes moveSliderA {
+      0% { top: 6px; }
+      100% { top: 52px; }
     }
 
-    @keyframes faderMoveB {
-      0% { top: 48px; }
-      100% { top: 10px; }
+    @keyframes moveSliderB {
+      0% { top: 52px; }
+      100% { top: 8px; }
     }
 
-    .eq-box {
-      height: 50px;
+    .bars-wrap {
+      height: 46px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       gap: 5px;
-      background: rgba(4, 7, 16, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 8px 12px;
+      background-color: #060914;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
       margin-bottom: 14px;
     }
 
-    .eq-bar {
+    .eq-col {
       width: 7px;
       height: 8px;
       border-radius: 4px;
-      background: linear-gradient(to top, #00ff88 0%, #00f2ff 50%, #ffcc00 78%, #ff1e8a 100%);
-      animation: eqBounce 0.85s ease-in-out infinite;
+      background-color: #00ff9d;
+      animation: beatBar 0.8s ease-in-out infinite;
     }
 
-    .eq-bar:nth-child(2n) { animation-duration: 0.72s; }
-    .eq-bar:nth-child(3n) { animation-duration: 1.05s; }
-    .eq-bar:nth-child(4n) { animation-delay: 0.18s; }
-    .eq-bar:nth-child(5n) { animation-delay: 0.32s; }
-    .eq-bar:nth-child(6n) { animation-delay: 0.12s; }
+    .eq-col:nth-child(2n) {
+      background-color: #00f2ff;
+      animation-duration: 0.68s;
+    }
 
-    @keyframes eqBounce {
+    .eq-col:nth-child(3n) {
+      background-color: #ffd000;
+      animation-duration: 0.96s;
+    }
+
+    .eq-col:nth-child(4n) {
+      background-color: #ff2a9d;
+      animation-delay: 0.2s;
+    }
+
+    @keyframes beatBar {
       0%, 100% { height: 8px; }
-      50% { height: 36px; }
+      50% { height: 32px; }
     }
 
-    .marquee-bar {
+    .ticker-box {
       overflow: hidden;
       white-space: nowrap;
-      background: rgba(0, 242, 255, 0.06);
-      border: 1px solid rgba(0, 242, 255, 0.22);
+      background-color: #091024;
+      border: 1px solid rgba(0, 242, 255, 0.3);
       border-radius: 10px;
       padding: 8px 0;
       margin-bottom: 12px;
     }
 
-    .marquee-inner {
+    .ticker-run {
       display: inline-block;
       padding-left: 100%;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.2px;
-      color: #a9e8ff;
+      letter-spacing: 1px;
+      color: #9be7ff;
       text-transform: uppercase;
-      animation: tickerRun 16s linear infinite;
+      animation: rollText 15s linear infinite;
     }
 
-    @keyframes tickerRun {
+    @keyframes rollText {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
 
-    .footer-note {
-      text-align: center;
+    .welcome-box {
+      background-color: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 14px;
       font-size: 0.92rem;
       line-height: 1.45;
-      color: #e8f3ff;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
-      padding: 11px 14px;
+      color: #eef6ff;
     }
 
     @media (max-width: 520px) {
-      .dj-3d-sign { font-size: 2.15rem; letter-spacing: 2px; }
-      .platter { width: 92px; height: 92px; }
-      .deck-row { gap: 8px; }
+      .dj-3d-title { font-size: 2.05rem; letter-spacing: 2px; }
+      .disc { width: 88px; height: 88px; }
+      .decks-grid { gap: 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="studio-console">
-    <div class="top-bar">
-      <div class="on-air-badge">
+  <div class="console-box">
+    <div class="top-strip">
+      <div class="live-tag">
         <span class="live-dot"></span>
-        LIVE STREAM • ON AIR
+        LIVE ON AIR
       </div>
-      <div class="status-chips">
-        <span class="chip">HD AUDIO</span>
-        <span class="chip amber">128 BPM</span>
+      <div class="info-tag">128 BPM</div>
+    </div>
+
+    <div class="sign-stage">
+      <div class="radio-label">Web Radio Console</div>
+      <div class="dj-3d-title">Deejay Frank</div>
+      <div class="station-name">Radio Corigliano Rossano</div>
+    </div>
+
+    <div class="decks-grid">
+      <div class="deck-col">
+        <div class="disc"></div>
+        <div class="deck-title">Deck A</div>
+      </div>
+
+      <div class="mixer-box">
+        <div class="slider-track"><div class="slider-knob"></div></div>
+        <div class="slider-track"><div class="slider-knob b"></div></div>
+      </div>
+
+      <div class="deck-col">
+        <div class="disc right-disc"></div>
+        <div class="deck-title">Deck B</div>
       </div>
     </div>
 
-    <div class="stage-3d">
-      <div class="radio-kicker">Official Web Radio Console</div>
-      <div class="dj-3d-sign">Deejay Frank</div>
-      <div class="station-subtitle">Radio Corigliano Rossano</div>
+    <div class="bars-wrap">
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
     </div>
 
-    <div class="deck-row" aria-hidden="true">
-      <div class="deck-box">
-        <div class="platter"></div>
-        <div class="deck-label">Deck A • Master</div>
-      </div>
-
-      <div class="mixer-panel">
-        <div class="fader-group">
-          <div class="fader-slot"><div class="fader-handle"></div></div>
-          <div class="fader-slot"><div class="fader-handle b"></div></div>
-        </div>
-      </div>
-
-      <div class="deck-box">
-        <div class="platter deck-b"></div>
-        <div class="deck-label">Deck B • Sync</div>
+    <div class="ticker-box">
+      <div class="ticker-run">
+        IN CONSOLLE: DEEJAY FRANK - RADIO CORIGLIANO ROSSANO - ITALO DANCE - REVIVAL - REMIX - POP
       </div>
     </div>
 
-    <div class="eq-box" aria-hidden="true">
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-    </div>
-
-    <div class="marquee-bar" aria-hidden="true">
-      <div class="marquee-inner">
-        ★ IN CONSOLLE: DEEJAY FRANK ★ RADIO CORIGLIANO ROSSANO ★ ITALO DANCE • REVIVAL • REMIX • POP &amp; DIVERTIMENTO IN CHAT ★
-      </div>
-    </div>
-
-    <div class="footer-note">
-      Benvenuti su <strong>Radio Corigliano Rossano</strong>! Musica, energia e buona compagnia con <strong>Deejay Frank</strong>.
+    <div class="welcome-box">
+      Benvenuti su <strong>Radio Corigliano Rossano</strong> con <strong>Deejay Frank</strong>.
     </div>
   </div>
 </body>
